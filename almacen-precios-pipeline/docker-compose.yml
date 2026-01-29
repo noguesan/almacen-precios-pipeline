@@ -1,0 +1,23 @@
+version: "3.9"  # Versión del formato docker-compose (no es la versión de Docker)
+
+services:
+  postgres:  # Nombre del servicio (lo podés llamar como quieras)
+    image: postgres:15  # Imagen oficial de PostgreSQL versión 15 desde Docker Hub
+    
+    container_name: almacen_postgres  # Nombre del contenedor para identificarlo fácilmente
+    
+    environment:  # Variables de entorno para configurar la base de datos
+      POSTGRES_USER: almacen_user      # Usuario de la base de datos
+      POSTGRES_PASSWORD: almacen_pass  # Contraseña del usuario
+      POSTGRES_DB: almacen_db          # Nombre de la base de datos que se crea automáticamente
+    
+    ports:
+      - "5432:5432"  # Expone el puerto del contenedor al puerto local (host:contenedor)
+                     # Permite conectarse desde Python, pgAdmin, DBeaver, etc.
+    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  
+      # Guarda los datos de la DB fuera del contenedor para que no se pierdan al reiniciar
+
+volumes:
+  postgres_data:  # Define el volumen persistente usado por PostgreSQL
